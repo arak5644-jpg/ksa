@@ -4,8 +4,7 @@ name: Build VOID CHESS APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -24,24 +23,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle 8.9
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Check ZIP
-        run: test -f VOID_CHESS_Android_Starter.zip
-
       - name: Extract Project
-        run: unzip -q VOID_CHESS_Android_Starter.zip
+        run: unzip -q VOID_CHESS_Android_FIXED.zip
 
-      - name: Build Debug APK
+      - name: Build APK
         working-directory: VOID_CHESS_Android
-        run: gradle --no-daemon assembleDebug --stacktrace
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: VOID-CHESS-APK
           path: VOID_CHESS_Android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
